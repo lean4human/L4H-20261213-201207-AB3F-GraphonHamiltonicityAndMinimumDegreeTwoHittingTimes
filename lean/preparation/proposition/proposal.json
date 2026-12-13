@@ -1,0 +1,137 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A graphon is a symmetric Lebesgue-measurable function $W\\colon[0,1]^2\\to[0,1]$. Write $\\lambda$ for Lebesgue measure, $d_W(x)=\\int_0^1 W(x,y)\\,dy$, and $g_W(t)=\\lambda\\{x\\in[0,1]\\mid d_W(x)\\le t\\}$. Call $W$ connected if for every measurable $A\\subseteq[0,1]$ with $0<\\lambda(A)<1$, the integral of $W$ over $A\\times([0,1]\\setminus A)$ is positive.",
+      "id": "graphon",
+      "lean_fragment": "  ∀ (W : I → I → I) (hSym : ∀ x y, W x y = W y x),\n    Measurable (Function.uncurry W) → wpGraphonConnected W →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graphon is a symmetric Lebesgue-measurable function $W\\colon[0,1]^2\\to[0,1]$. Write $\\lambda$ for Lebesgue measure, $d_W(x)=\\int_0^1 W(x,y)\\,dy$, and $g_W(t)=\\lambda\\{x\\in[0,1]\\mid d_W(x)\\le t\\}$. Call $W$ connected if for every measurable $A\\subseteq[0,1]$ with $0<\\lambda(A)<1$, the integral of $W$ over $A\\times([0,1]\\setminus A)$ is positive.",
+      "id": "degree-tail",
+      "lean_fragment": "noncomputable def wpGraphonDegree (W : I → I → I) (x : I) : ℝ :=\n  ∫ y, (W x y : ℝ) ∂(volume : Measure I)\n\nnoncomputable def wpGraphonTail (W : I → I → I) (t : ℝ) : ℝ :=\n  (volume : Measure I).real {x | wpGraphonDegree W x ≤ t}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graphon is a symmetric Lebesgue-measurable function $W\\colon[0,1]^2\\to[0,1]$. Write $\\lambda$ for Lebesgue measure, $d_W(x)=\\int_0^1 W(x,y)\\,dy$, and $g_W(t)=\\lambda\\{x\\in[0,1]\\mid d_W(x)\\le t\\}$. Call $W$ connected if for every measurable $A\\subseteq[0,1]$ with $0<\\lambda(A)<1$, the integral of $W$ over $A\\times([0,1]\\setminus A)$ is positive.",
+      "id": "connectedness",
+      "lean_fragment": "noncomputable def wpGraphonCutMass (W : I → I → I) (A B : Set I) : ℝ≥0∞ :=\n  ∫⁻ x in A, ∫⁻ y in B, ENNReal.ofReal (W x y : ℝ)\n\ndef wpGraphonConnected (W : I → I → I) : Prop :=\n  ∀ A : Set I, MeasurableSet A → 0 < (volume : Measure I) A →\n    0 < (volume : Measure I) Aᶜ → 0 < wpGraphonCutMass W A Aᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sample $n$ independent uniform types $X_1,\\ldots,X_n$ from $[0,1]$. Conditional on the types, include each unordered pair $\\{i,j\\}$ of distinct vertices independently with probability $W(X_i,X_j)$, obtaining the host $G(n,W)$. Conditional on the host, order its edges uniformly at random. Let $G_k$ contain the first $k$ edges of this order for $0\\le k\\le |E(G(n,W))|$. The hitting time of a property is its first such index, with value $+\\infty$ when the property is never reached.",
+      "id": "host-law",
+      "lean_fragment": "abbrev wpGraphonMarks (n : ℕ) := Sym2 (Fin n) → I\n\nabbrev wpGraphonOutcome (n : ℕ) := ((Fin n → I) × wpGraphonMarks n) × wpGraphonMarks n\n\nnoncomputable def wpGraphonLaw (n : ℕ) : Measure (wpGraphonOutcome n) :=\n  let types := Measure.pi (fun _ : Fin n => (volume : Measure I))\n  let marks := Measure.pi (fun _ : Sym2 (Fin n) => (volume : Measure I))\n  (types.prod marks).prod marks",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sample $n$ independent uniform types $X_1,\\ldots,X_n$ from $[0,1]$. Conditional on the types, include each unordered pair $\\{i,j\\}$ of distinct vertices independently with probability $W(X_i,X_j)$, obtaining the host $G(n,W)$. Conditional on the host, order its edges uniformly at random. Let $G_k$ contain the first $k$ edges of this order for $0\\le k\\le |E(G(n,W))|$. The hitting time of a property is its first such index, with value $+\\infty$ when the property is never reached.",
+      "id": "host-edges",
+      "lean_fragment": "def wpGraphonHost {n : ℕ} (W : I → I → I) (hSym : ∀ x y, W x y = W y x)\n    (ω : wpGraphonOutcome n) : SimpleGraph (Fin n) where\n  Adj i j := ω.1.2 s(i, j) ≤ W (ω.1.1 i) (ω.1.1 j) ∧ i ≠ j\n  symm := by\n    intro i j h\n    refine ⟨?_, h.2.symm⟩\n    rw [Sym2.eq_swap, hSym (ω.1.1 j) (ω.1.1 i)]\n    exact h.1\n  loopless := fun i h => h.2 rfl",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sample $n$ independent uniform types $X_1,\\ldots,X_n$ from $[0,1]$. Conditional on the types, include each unordered pair $\\{i,j\\}$ of distinct vertices independently with probability $W(X_i,X_j)$, obtaining the host $G(n,W)$. Conditional on the host, order its edges uniformly at random. Let $G_k$ contain the first $k$ edges of this order for $0\\le k\\le |E(G(n,W))|$. The hitting time of a property is its first such index, with value $+\\infty$ when the property is never reached.",
+      "id": "ordered-prefixes",
+      "lean_fragment": "noncomputable def wpGraphonHostSize {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ := by\n  classical\n  exact Fintype.card G.edgeSet\n\nnoncomputable def wpGraphonPrefix {n : ℕ} (G : SimpleGraph (Fin n))\n    (priorities : wpGraphonMarks n) (k : ℕ) : SimpleGraph (Fin n) := by\n  classical\n  let enumerate := (Fintype.equivFin G.edgeSet).symm\n  let order := (Tuple.sort (fun i => priorities (enumerate i))).trans enumerate\n  exact SimpleGraph.fromEdgeSet\n    {e | ∃ i : Fin (Fintype.card G.edgeSet), (i : ℕ) < k ∧ (order i : Sym2 (Fin n)) = e}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $W$ be a fixed graphon satisfying the three Hamiltonian-graphon conditions in the assumptions. In the $W$-random graph process, write $\\tau_{\\mathrm{Ham}}(W)$ for the first appearance of a Hamilton cycle and $\\tau_2(W)$ for the first time the minimum degree is at least two. Is",
+      "id": "hamiltonicity-stages",
+      "lean_fragment": "def wpGraphonHamiltonian {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  3 ≤ n ∧ ∃ order : Fin n ≃ Fin n, ∀ i j : Fin n,\n    j.val = (i.val + 1) % n → G.Adj (order i) (order j)\n\ndef wpGraphonHamiltonicityStages {n : ℕ} (G : SimpleGraph (Fin n))\n    (priorities : wpGraphonMarks n) : Set ℕ :=\n  {k | k ≤ wpGraphonHostSize G ∧ wpGraphonHamiltonian (wpGraphonPrefix G priorities k)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $W$ be a fixed graphon satisfying the three Hamiltonian-graphon conditions in the assumptions. In the $W$-random graph process, write $\\tau_{\\mathrm{Ham}}(W)$ for the first appearance of a Hamilton cycle and $\\tau_2(W)$ for the first time the minimum degree is at least two. Is",
+      "id": "degree-two-stages",
+      "lean_fragment": "def wpGraphonDegreeStages {n : ℕ} (G : SimpleGraph (Fin n))\n    (priorities : wpGraphonMarks n) (K : ℕ) : Set ℕ :=\n  {k | k ≤ wpGraphonHostSize G ∧\n    ∀ v, K ≤ ((wpGraphonPrefix G priorities k).neighborSet v).ncard}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The three conditions are that $W$ is connected, that $\\lim_{t\\downarrow0}g_W(t)/t=0$, and that there are no $a\\in(0,\\tfrac12]$ and disjoint measurable $A,B\\subseteq[0,1]$ with $\\lambda(A)=a$ and $\\lambda(B)=1-2a$ such that $W=0$ almost everywhere on $A\\times(A\\cup B)$.",
+      "id": "right-tail-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (W : I → I → I) (hSym : ∀ x y, W x y = W y x),\n    Measurable (Function.uncurry W) → wpGraphonConnected W →\n    wpGraphonTail W =o[𝓝[>] (0 : ℝ)] (fun t : ℝ => t) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The three conditions are that $W$ is connected, that $\\lim_{t\\downarrow0}g_W(t)/t=0$, and that there are no $a\\in(0,\\tfrac12]$ and disjoint measurable $A,B\\subseteq[0,1]$ with $\\lambda(A)=a$ and $\\lambda(B)=1-2a$ such that $W=0$ almost everywhere on $A\\times(A\\cup B)$.",
+      "id": "zero-region",
+      "lean_fragment": "    (¬ ∃ (a : ℝ) (A B : Set I), 0 < a ∧ a ≤ 1 / 2 ∧\n      MeasurableSet A ∧ MeasurableSet B ∧ Disjoint A B ∧\n      (volume : Measure I).real A = a ∧ (volume : Measure I).real B = 1 - 2 * a ∧\n      wpGraphonCutMass W A (A ∪ B) = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $W$ be a fixed graphon satisfying the three Hamiltonian-graphon conditions in the assumptions. In the $W$-random graph process, write $\\tau_{\\mathrm{Ham}}(W)$ for the first appearance of a Hamilton cycle and $\\tau_2(W)$ for the first time the minimum degree is at least two. Is\n$$\\lim_{n\\to\\infty}\\Pr\\!\\bigl(\\tau_{\\mathrm{Ham}}(W)=\\tau_2(W)\\bigr)=1?$$",
+      "id": "coincidence-limit",
+      "lean_fragment": "def wpGraphonHamiltonicityCoincides {n : ℕ} (W : I → I → I)\n    (hSym : ∀ x y, W x y = W y x) : Set (wpGraphonOutcome n) :=\n  {ω | let G := wpGraphonHost W hSym ω\n       (wpGraphonHamiltonicityStages G ω.2 = ∅ ∧ wpGraphonDegreeStages G ω.2 2 = ∅) ∨\n         ∃ k, IsLeast (wpGraphonHamiltonicityStages G ω.2) k ∧\n           IsLeast (wpGraphonDegreeStages G ω.2 2) k}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (W : I → I → I) (hSym : ∀ x y, W x y = W y x),\n    Measurable (Function.uncurry W) → wpGraphonConnected W →\n    wpGraphonTail W =o[𝓝[>] (0 : ℝ)] (fun t : ℝ => t) →\n    (¬ ∃ (a : ℝ) (A B : Set I), 0 < a ∧ a ≤ 1 / 2 ∧\n      MeasurableSet A ∧ MeasurableSet B ∧ Disjoint A B ∧\n      (volume : Measure I).real A = a ∧ (volume : Measure I).real B = 1 - 2 * a ∧\n      wpGraphonCutMass W A (A ∪ B) = 0) →\n    Tendsto (fun n => (wpGraphonLaw n).real (wpGraphonHamiltonicityCoincides W hSym)) atTop (𝓝 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5f5dc01b6376d7cf21e4c1ac180bb7b0dc34a626",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition compares two first indices in the same sampled order. It asks for asymptotic agreement for each fixed graphon satisfying connectedness, a vanishing ratio of lower-tail mass to the degree threshold, and the absence of the specified zero region.",
+      "credit": "Constanza Gacitúa Fuentes, Marcos Kiwi and Matías Pavez-Signé pose the hitting-time conjecture in Section Five. The paper credits Garbe, Hladký and Piga for their characterization of asymptotic Hamiltonicity of the final host.",
+      "motivation": "In the usual random graph process, the first Hamilton cycle appears when the last vertex of degree below two disappears. This conjecture asks whether that coincidence persists when a graphon governs the host and its realized edges are revealed in a uniform random order.",
+      "statement": "Let $W$ be a fixed graphon satisfying the three Hamiltonian-graphon conditions in the assumptions. In the $W$-random graph process, write $\\tau_{\\mathrm{Ham}}(W)$ for the first appearance of a Hamilton cycle and $\\tau_2(W)$ for the first time the minimum degree is at least two. Is\n$$\\lim_{n\\to\\infty}\\Pr\\!\\bigl(\\tau_{\\mathrm{Ham}}(W)=\\tau_2(W)\\bigr)=1?$$",
+      "title": "Coincidence of Hamiltonicity and minimum-degree-two hitting times in graphon random graphs"
+    },
+    "zh": {
+      "contribution": "冻结命题在同一次宿主图抽样和同一个边序中比较两个首次下标，要求对满足连通性、度低尾质量与阈值之比趋零、以及无指定零区域的每个固定图核，等时概率随顶点数增大趋于一。",
+      "credit": "命中时间猜想由 Constanza Gacitúa Fuentes、Marcos Kiwi 和 Matías Pavez-Signé 在第五节提出。该节将最终随机宿主图渐近哈密顿的刻画归功于 Garbe、Hladký 和 Piga。",
+      "motivation": "经典随机图过程中，最后一个度小于二的顶点消失时，恰好出现第一个哈密顿圈。原猜想询问，当图核决定随机宿主图，再按均匀随机顺序揭示宿主图的边时，两种首次命中是否仍会重合。",
+      "statement": "设固定图核 $W$ 满足假设中给出的三条哈密顿图核条件。在 $W$ 随机图过程中，记哈密顿圈首次出现的时间为 $\\tau_{\\mathrm{Ham}}(W)$，记最小度首次至少为二的时间为 $\\tau_2(W)$。是否有\n$$\\lim_{n\\to\\infty}\\Pr\\!\\bigl(\\tau_{\\mathrm{Ham}}(W)=\\tau_2(W)\\bigr)=1?$$",
+      "title": "图核随机图过程的哈密顿性与最小度二命中时间重合"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-201207-AB3F-GraphonHamiltonicityAndMinimumDegreeTwoHittingTimes",
+  "review_scope": {
+    "boundary_cases": "Prefixes include the empty and final graphs. Extending the process by the final graph adds no first index. The endpoint one half allows a null second set. Graphs on fewer than three vertices have no simple Hamilton cycle. Finitely many initial vertex counts do not affect the limit.",
+    "correspondence": {
+      "conclusion": "The probability that the two first hitting times are equal tends to one as the number of vertices tends to infinity. The event includes a common finite least index and the case where both stage sets are empty.",
+      "correspondence": "Bounded nonnegative integration converts almost-everywhere vanishing on a rectangle to zero cut mass. Symmetric Borel representatives of Lebesgue-measurable graphons preserve these integrals, row degrees almost everywhere and the finite sampled process in distribution.",
+      "definitions": "Unit-interval types and independent host marks produce the sampled host. Independent continuous priorities supply a single uniform host-edge order. Two sets of prefix indices encode the spanning-cycle condition and the minimum-degree-two condition.",
+      "hypotheses": "The graphon is fixed, measurable and symmetric. The connectedness condition tests each measurable cut with two positive sides. The degree lower-tail ratio tends to zero from the right. The obstruction excludes disjoint measurable sets with the prescribed measures and a vanishing graphon on the prescribed rectangle.",
+      "reviewer": "site-review-3TvvTiAK6yu3XgNcb9fK_Et3QtL5hfdF8Xk7JC_B7T8",
+      "scope": "This is the original Hamiltonicity conjecture in the sampled-host process. The paper separately states a vertex-connectivity conjecture and discusses a characterization of sharp localization. The cited Hamiltonicity result concerns the final sampled graph.",
+      "source_statement": "The authors' own Conjecture Five point Two is on page thirty of version one. Page twenty-nine defines the Hamiltonicity time and states all three graphon hypotheses. The common process and the degree time are defined on pages four and five."
+    },
+    "dependencies": "The correspondence uses the product measure for the independent samples, almost-sure absence of ties, Fubini's theorem for representatives and cut masses, and the representation of a spanning cycle by a cyclic permutation. The known final-host result supplies background on eventual attainment.",
+    "domains": "The graphon and the independent vertex and edge marks take values in the unit interval. The obstruction parameter is a positive real number at most one half. The vertex count and prefix indices are natural numbers.",
+    "nonvacuity": "A positive constant graphon meets all three conditions. The constant-one graphon gives a complete final host for every sample size, so both properties have finite first indices as soon as there are at least three vertices.",
+    "preparer": "site-publication-5f5dc01b6376d7cf21e4c1ac180bb7b0dc34a626",
+    "reviewer": "site-review-3TvvTiAK6yu3XgNcb9fK_Et3QtL5hfdF8Xk7JC_B7T8",
+    "source_sha256": "58f372096a126877f2d0b286dc7081b638a290f78645599dd243cf317fce3115",
+    "target_digest": "745d10104321ee593f9fd99b0d9ea350341f0639b0d8724c4f359dfffab1c015"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Constanza Gacitúa Fuentes",
+      "Marcos Kiwi",
+      "Matías Pavez-Signé"
+    ],
+    "locator": "Section Five, page thirty, Conjecture Five point Two, with the three Hamiltonian-graphon conditions on page twenty-nine.",
+    "path": "README.md",
+    "prior_credit": "The authors formulate the first-hitting-time conjecture. Garbe, Hladký, and Piga characterize when the final sampled graph is asymptotically almost surely Hamiltonian, as cited in Section Five.",
+    "revision": "5f5dc01b6376d7cf21e4c1ac180bb7b0dc34a626",
+    "sha256": "58f372096a126877f2d0b286dc7081b638a290f78645599dd243cf317fce3115"
+  },
+  "source_digest": "58f372096a126877f2d0b286dc7081b638a290f78645599dd243cf317fce3115",
+  "sources": {
+    "README.md": {
+      "sha256": "58f372096a126877f2d0b286dc7081b638a290f78645599dd243cf317fce3115"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter MeasureTheory Set\nopen scoped Asymptotics ENNReal Topology unitInterval\n\nabbrev wpGraphonMarks (n : ℕ) := Sym2 (Fin n) → I\n\nabbrev wpGraphonOutcome (n : ℕ) := ((Fin n → I) × wpGraphonMarks n) × wpGraphonMarks n\n\nnoncomputable def wpGraphonLaw (n : ℕ) : Measure (wpGraphonOutcome n) :=\n  let types := Measure.pi (fun _ : Fin n => (volume : Measure I))\n  let marks := Measure.pi (fun _ : Sym2 (Fin n) => (volume : Measure I))\n  (types.prod marks).prod marks\n\nnoncomputable def wpGraphonDegree (W : I → I → I) (x : I) : ℝ :=\n  ∫ y, (W x y : ℝ) ∂(volume : Measure I)\n\nnoncomputable def wpGraphonTail (W : I → I → I) (t : ℝ) : ℝ :=\n  (volume : Measure I).real {x | wpGraphonDegree W x ≤ t}\n\nnoncomputable def wpGraphonCutMass (W : I → I → I) (A B : Set I) : ℝ≥0∞ :=\n  ∫⁻ x in A, ∫⁻ y in B, ENNReal.ofReal (W x y : ℝ)\n\ndef wpGraphonConnected (W : I → I → I) : Prop :=\n  ∀ A : Set I, MeasurableSet A → 0 < (volume : Measure I) A →\n    0 < (volume : Measure I) Aᶜ → 0 < wpGraphonCutMass W A Aᶜ\n\ndef wpGraphonHost {n : ℕ} (W : I → I → I) (hSym : ∀ x y, W x y = W y x)\n    (ω : wpGraphonOutcome n) : SimpleGraph (Fin n) where\n  Adj i j := ω.1.2 s(i, j) ≤ W (ω.1.1 i) (ω.1.1 j) ∧ i ≠ j\n  symm := by\n    intro i j h\n    refine ⟨?_, h.2.symm⟩\n    rw [Sym2.eq_swap, hSym (ω.1.1 j) (ω.1.1 i)]\n    exact h.1\n  loopless := fun i h => h.2 rfl\n\nnoncomputable def wpGraphonHostSize {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ := by\n  classical\n  exact Fintype.card G.edgeSet\n\nnoncomputable def wpGraphonPrefix {n : ℕ} (G : SimpleGraph (Fin n))\n    (priorities : wpGraphonMarks n) (k : ℕ) : SimpleGraph (Fin n) := by\n  classical\n  let enumerate := (Fintype.equivFin G.edgeSet).symm\n  let order := (Tuple.sort (fun i => priorities (enumerate i))).trans enumerate\n  exact SimpleGraph.fromEdgeSet\n    {e | ∃ i : Fin (Fintype.card G.edgeSet), (i : ℕ) < k ∧ (order i : Sym2 (Fin n)) = e}\n\ndef wpGraphonDegreeStages {n : ℕ} (G : SimpleGraph (Fin n))\n    (priorities : wpGraphonMarks n) (K : ℕ) : Set ℕ :=\n  {k | k ≤ wpGraphonHostSize G ∧\n    ∀ v, K ≤ ((wpGraphonPrefix G priorities k).neighborSet v).ncard}\n\ndef wpGraphonHamiltonian {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  3 ≤ n ∧ ∃ order : Fin n ≃ Fin n, ∀ i j : Fin n,\n    j.val = (i.val + 1) % n → G.Adj (order i) (order j)\n\ndef wpGraphonHamiltonicityStages {n : ℕ} (G : SimpleGraph (Fin n))\n    (priorities : wpGraphonMarks n) : Set ℕ :=\n  {k | k ≤ wpGraphonHostSize G ∧ wpGraphonHamiltonian (wpGraphonPrefix G priorities k)}\n\ndef wpGraphonHamiltonicityCoincides {n : ℕ} (W : I → I → I)\n    (hSym : ∀ x y, W x y = W y x) : Set (wpGraphonOutcome n) :=\n  {ω | let G := wpGraphonHost W hSym ω\n       (wpGraphonHamiltonicityStages G ω.2 = ∅ ∧ wpGraphonDegreeStages G ω.2 2 = ∅) ∨\n         ∃ k, IsLeast (wpGraphonHamiltonicityStages G ω.2) k ∧\n           IsLeast (wpGraphonDegreeStages G ω.2 2) k}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (W : I → I → I) (hSym : ∀ x y, W x y = W y x),\n    Measurable (Function.uncurry W) → wpGraphonConnected W →\n    wpGraphonTail W =o[𝓝[>] (0 : ℝ)] (fun t : ℝ => t) →\n    (¬ ∃ (a : ℝ) (A B : Set I), 0 < a ∧ a ≤ 1 / 2 ∧\n      MeasurableSet A ∧ MeasurableSet B ∧ Disjoint A B ∧\n      (volume : Measure I).real A = a ∧ (volume : Measure I).real B = 1 - 2 * a ∧\n      wpGraphonCutMass W A (A ∪ B) = 0) →\n    Tendsto (fun n => (wpGraphonLaw n).real (wpGraphonHamiltonicityCoincides W hSym)) atTop (𝓝 1)\n",
+    "state": "preparing",
+    "target_digest": "745d10104321ee593f9fd99b0d9ea350341f0639b0d8724c4f359dfffab1c015"
+  },
+  "target_id": "proposition"
+}
