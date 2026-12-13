@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "745d10104321ee593f9fd99b0d9ea350341f0639b0d8724c4f359dfffab1c015",
-      "source": {
-        "revision": "5f5dc01b6376d7cf21e4c1ac180bb7b0dc34a626",
-        "path": "README.md",
-        "sha256": "58f372096a126877f2d0b286dc7081b638a290f78645599dd243cf317fce3115",
-        "authors": [
-          "Constanza Gacitúa Fuentes",
-          "Marcos Kiwi",
-          "Matías Pavez-Signé"
-        ],
-        "locator": "Section Five, page thirty, Conjecture Five point Two, with the three Hamiltonian-graphon conditions on page twenty-nine.",
-        "prior_credit": "The authors formulate the first-hitting-time conjecture. Garbe, Hladký, and Piga characterize when the final sampled graph is asymptotically almost surely Hamiltonian, as cited in Section Five."
-      },
       "reading": {
         "en": {
           "statement": "Let $W$ be a fixed graphon satisfying the three Hamiltonian-graphon conditions in the assumptions. In the $W$-random graph process, write $\\tau_{\\mathrm{Ham}}(W)$ for the first appearance of a Hamilton cycle and $\\tau_2(W)$ for the first time the minimum degree is at least two. Is\n$$\\lim_{n\\to\\infty}\\Pr\\!\\bigl(\\tau_{\\mathrm{Ham}}(W)=\\tau_2(W)\\bigr)=1?$$",
@@ -37,7 +23,45 @@
           "title": "图核随机图过程的哈密顿性与最小度二命中时间重合",
           "value": "形式化生成哈密顿圈的首个下标，并比较同一随机边序中最小度首次达到二的下标。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Prefixes include the empty and final graphs. Extending the process by the final graph adds no first index. The endpoint one half allows a null second set. Graphs on fewer than three vertices have no simple Hamilton cycle. Finitely many initial vertex counts do not affect the limit.",
+        "correspondence": {
+          "conclusion": "The probability that the two first hitting times are equal tends to one as the number of vertices tends to infinity. The event includes a common finite least index and the case where both stage sets are empty.",
+          "correspondence": "Bounded nonnegative integration converts almost-everywhere vanishing on a rectangle to zero cut mass. Symmetric Borel representatives of Lebesgue-measurable graphons preserve these integrals, row degrees almost everywhere and the finite sampled process in distribution.",
+          "definitions": "Unit-interval types and independent host marks produce the sampled host. Independent continuous priorities supply a single uniform host-edge order. Two sets of prefix indices encode the spanning-cycle condition and the minimum-degree-two condition.",
+          "hypotheses": "The graphon is fixed, measurable and symmetric. The connectedness condition tests each measurable cut with two positive sides. The degree lower-tail ratio tends to zero from the right. The obstruction excludes disjoint measurable sets with the prescribed measures and a vanishing graphon on the prescribed rectangle.",
+          "reviewer": "site-review-3TvvTiAK6yu3XgNcb9fK_Et3QtL5hfdF8Xk7JC_B7T8",
+          "scope": "This is the original Hamiltonicity conjecture in the sampled-host process. The paper separately states a vertex-connectivity conjecture and discusses a characterization of sharp localization. The cited Hamiltonicity result concerns the final sampled graph.",
+          "source_statement": "The authors' own Conjecture Five point Two is on page thirty of version one. Page twenty-nine defines the Hamiltonicity time and states all three graphon hypotheses. The common process and the degree time are defined on pages four and five."
+        },
+        "dependencies": "The correspondence uses the product measure for the independent samples, almost-sure absence of ties, Fubini's theorem for representatives and cut masses, and the representation of a spanning cycle by a cyclic permutation. The known final-host result supplies background on eventual attainment.",
+        "domains": "The graphon and the independent vertex and edge marks take values in the unit interval. The obstruction parameter is a positive real number at most one half. The vertex count and prefix indices are natural numbers.",
+        "evidence": {
+          "audit_sha256": "84ba84f04c6d66679e6ca2d95527377ab945596b9ee19b6a9c98da698277be4a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d1c4dc2d8e5397d3e8ec58536e3093d9fb072ab920dbd5962b28fb6656242122"
+        },
+        "nonvacuity": "A positive constant graphon meets all three conditions. The constant-one graphon gives a complete final host for every sample size, so both properties have finite first indices as soon as there are at least three vertices.",
+        "preparer": "site-publication-5f5dc01b6376d7cf21e4c1ac180bb7b0dc34a626",
+        "reviewer": "site-review-3TvvTiAK6yu3XgNcb9fK_Et3QtL5hfdF8Xk7JC_B7T8",
+        "source_sha256": "58f372096a126877f2d0b286dc7081b638a290f78645599dd243cf317fce3115",
+        "target_digest": "745d10104321ee593f9fd99b0d9ea350341f0639b0d8724c4f359dfffab1c015"
+      },
+      "source": {
+        "authors": [
+          "Constanza Gacitúa Fuentes",
+          "Marcos Kiwi",
+          "Matías Pavez-Signé"
+        ],
+        "locator": "Section Five, page thirty, Conjecture Five point Two, with the three Hamiltonian-graphon conditions on page twenty-nine.",
+        "path": "README.md",
+        "prior_credit": "The authors formulate the first-hitting-time conjecture. Garbe, Hladký, and Piga characterize when the final sampled graph is asymptotically almost surely Hamiltonian, as cited in Section Five.",
+        "revision": "5f5dc01b6376d7cf21e4c1ac180bb7b0dc34a626",
+        "sha256": "58f372096a126877f2d0b286dc7081b638a290f78645599dd243cf317fce3115"
+      },
+      "state": "ready",
+      "target_digest": "745d10104321ee593f9fd99b0d9ea350341f0639b0d8724c4f359dfffab1c015"
     }
   }
 }
