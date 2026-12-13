@@ -9,5 +9,35 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-201207-AB3F-GraphonHamiltonicityAndMinimumDegreeTwoHittingTimes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "745d10104321ee593f9fd99b0d9ea350341f0639b0d8724c4f359dfffab1c015",
+      "source": {
+        "revision": "5f5dc01b6376d7cf21e4c1ac180bb7b0dc34a626",
+        "path": "README.md",
+        "sha256": "58f372096a126877f2d0b286dc7081b638a290f78645599dd243cf317fce3115",
+        "authors": [
+          "Constanza Gacitúa Fuentes",
+          "Marcos Kiwi",
+          "Matías Pavez-Signé"
+        ],
+        "locator": "Section Five, page thirty, Conjecture Five point Two, with the three Hamiltonian-graphon conditions on page twenty-nine.",
+        "prior_credit": "The authors formulate the first-hitting-time conjecture. Garbe, Hladký, and Piga characterize when the final sampled graph is asymptotically almost surely Hamiltonian, as cited in Section Five."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $W$ be a fixed graphon satisfying the three Hamiltonian-graphon conditions in the assumptions. In the $W$-random graph process, write $\\tau_{\\mathrm{Ham}}(W)$ for the first appearance of a Hamilton cycle and $\\tau_2(W)$ for the first time the minimum degree is at least two. Is\n$$\\lim_{n\\to\\infty}\\Pr\\!\\bigl(\\tau_{\\mathrm{Ham}}(W)=\\tau_2(W)\\bigr)=1?$$",
+          "title": "Coincidence of Hamiltonicity and minimum-degree-two hitting times in graphon random graphs",
+          "value": "Formalizes the first appearance of a spanning cycle and compares its index with the second minimum-degree hitting time in one sampled edge order."
+        },
+        "zh": {
+          "statement": "设固定图核 $W$ 满足假设中给出的三条哈密顿图核条件。在 $W$ 随机图过程中，记哈密顿圈首次出现的时间为 $\\tau_{\\mathrm{Ham}}(W)$，记最小度首次至少为二的时间为 $\\tau_2(W)$。是否有\n$$\\lim_{n\\to\\infty}\\Pr\\!\\bigl(\\tau_{\\mathrm{Ham}}(W)=\\tau_2(W)\\bigr)=1?$$",
+          "title": "图核随机图过程的哈密顿性与最小度二命中时间重合",
+          "value": "形式化生成哈密顿圈的首个下标，并比较同一随机边序中最小度首次达到二的下标。"
+        }
+      }
+    }
+  }
 }
