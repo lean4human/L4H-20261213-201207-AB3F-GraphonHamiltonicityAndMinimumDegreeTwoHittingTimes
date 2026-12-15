@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "00e87c74d06d257e261437244dda337c0c5c1bc2b8434c79d24e3e8552220828",
-      "source": {
-        "revision": "573d8ad189748a9900d7837e70812a230359ceb9",
-        "path": "README.md",
-        "sha256": "afb81a45c1c941a73e270b8fc388a1ce7198d29f9400dce42265d683c9e08185",
-        "authors": [
-          "Constanza Gacitúa Fuentes",
-          "Marcos Kiwi",
-          "Matías Pavez-Signé"
-        ],
-        "locator": "Section Five, page thirty, Conjecture Five point Two, with the three Hamiltonian-graphon conditions on page twenty-nine.",
-        "prior_credit": "The authors formulate the first-hitting-time conjecture. Garbe, Hladký, and Piga characterize when the final sampled graph is asymptotically almost surely Hamiltonian, as cited in Section Five."
-      },
       "reading": {
         "en": {
           "statement": "Let $W$ be a fixed graphon satisfying the three Hamiltonian-graphon conditions in the assumptions. In the $W$-random graph process, write $\\tau_{\\mathrm{Ham}}(W)$ for the first appearance of a Hamilton cycle and $\\tau_2(W)$ for the first time the minimum degree is at least two. Is\n$$\\lim_{n\\to\\infty}\\Pr\\!\\bigl(\\tau_{\\mathrm{Ham}}(W)=\\tau_2(W)\\bigr)=1?$$",
@@ -37,7 +23,45 @@
           "title": "图核随机图过程的哈密顿性与最小度二命中时间重合",
           "value": "形式化生成哈密顿圈的首个下标，并比较同一随机边序中最小度首次达到二的下标。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The right-hand tail limit excludes zero. The obstruction includes a = 1/2. Prefixes include the empty and full host. Ties in priorities are null, cycles require at least three vertices and the equality event includes +∞ = +∞.",
+        "correspondence": {
+          "conclusion": "The probability that the Hamiltonicity and minimum-degree-two hitting times agree tends to one as n tends to infinity.",
+          "correspondence": "Both staged language readings have the same event and limit. Borel representatives preserve the source's measurable-kernel law and cut conditions. The two proof field edits are local to host construction.",
+          "definitions": "The staged manuscript defines the graphon, degree lower tail, cut connectedness, conditional host and order, and first hits with +∞ on failure. The Lean definitions realize those objects on a product space.",
+          "hypotheses": "A fixed symmetric measurable unit-interval kernel is connected, has g_W(t)/t → 0 as t ↓ 0, and has no disjoint A and B of the specified measures with zero cut mass on A × (A ∪ B).",
+          "reviewer": "site-review-v0lrXNqK-VhmfbcNMfKDBWJvl_PlJ4gyjdqxo92t3ZU",
+          "scope": "The proposition is Conjecture 5.2. Page 29 supplies the hypotheses and context and carries no proof or prior-solution role for the hitting-time proposition.",
+          "source_statement": "Graphon hitting times: connectivity and minimum degree, arXiv:2611.33540v1, Section 5, Conjecture 5.2 on page 30, conditions (i)–(iii) on page 29 and the W-random graph process in Section 1."
+        },
+        "dependencies": "Mathlib defines the unit interval, measures, finite pair indexing, simple graphs, sorting and filters. The prior CI evidence is from the older candidate. The source dossier supplies shared-process context for the separate K-connectivity question.",
+        "domains": "W has domain [0,1]² and range [0,1]. The sample uses n natural vertices, two finite families of unordered-pair marks, real t above zero near zero, real 0 < a ≤ 1/2, measurable sets A and B, and natural stage indices from zero through the realized edge count.",
+        "evidence": {
+          "audit_sha256": "fa278d58bbacf1c8cad965c35a5d1d7aba4f26bc8d48bee6b11c86bcf7f6364f",
+          "owner_pull_request": 2,
+          "proposal_sha256": "8822f8a7543ff5d078b1ce9c83d1df9ca55c3bee5efbd514af2eec1d418fdd49"
+        },
+        "nonvacuity": "W ≡ 1 has positive cut mass on every positive cut, zero lower tail for 0 < t < 1, and positive mass on A × A for every a > 0.",
+        "preparer": "site-publication-573d8ad189748a9900d7837e70812a230359ceb9",
+        "reviewer": "site-review-v0lrXNqK-VhmfbcNMfKDBWJvl_PlJ4gyjdqxo92t3ZU",
+        "source_sha256": "afb81a45c1c941a73e270b8fc388a1ce7198d29f9400dce42265d683c9e08185",
+        "target_digest": "00e87c74d06d257e261437244dda337c0c5c1bc2b8434c79d24e3e8552220828"
+      },
+      "source": {
+        "authors": [
+          "Constanza Gacitúa Fuentes",
+          "Marcos Kiwi",
+          "Matías Pavez-Signé"
+        ],
+        "locator": "Section Five, page thirty, Conjecture Five point Two, with the three Hamiltonian-graphon conditions on page twenty-nine.",
+        "path": "README.md",
+        "prior_credit": "The authors formulate the first-hitting-time conjecture. Garbe, Hladký, and Piga characterize when the final sampled graph is asymptotically almost surely Hamiltonian, as cited in Section Five.",
+        "revision": "573d8ad189748a9900d7837e70812a230359ceb9",
+        "sha256": "afb81a45c1c941a73e270b8fc388a1ce7198d29f9400dce42265d683c9e08185"
+      },
+      "state": "ready",
+      "target_digest": "00e87c74d06d257e261437244dda337c0c5c1bc2b8434c79d24e3e8552220828"
     }
   }
 }
