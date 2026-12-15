@@ -24,3 +24,18 @@ The portal freezes the statement below and registers the exact [Lean target](../
     Sample $n$ independent uniform types $X_1,\ldots,X_n$ from $[0,1]$. Conditional on the types, include each unordered pair $\{i,j\}$ of distinct vertices independently with probability $W(X_i,X_j)$, obtaining the host $G(n,W)$. Conditional on the host, order its edges uniformly at random. Let $G_k$ contain the first $k$ edges of this order for $0\le k\le |E(G(n,W))|$. The hitting time of a property is its first such index, with value $+\infty$ when the property is never reached.
     
     The three conditions are that $W$ is connected, that $\lim_{t\downarrow0}g_W(t)/t=0$, and that there are no $a\in(0,\tfrac12]$ and disjoint measurable $A,B\subseteq[0,1]$ with $\lambda(A)=a$ and $\lambda(B)=1-2a$ such that $W=0$ almost everywhere on $A\times(A\cup B)$.
+
+## Source attribution
+
+Authors: Constanza Gacitúa Fuentes, Marcos Kiwi, Matías Pavez-Signé
+
+Location: Section Five, page thirty, Conjecture Five point Two, with the three Hamiltonian-graphon conditions on page twenty-nine.
+
+The authors formulate the first-hitting-time conjecture. Garbe, Hladký, and Piga characterize when the final sampled graph is asymptotically almost surely Hamiltonian, as cited in Section Five.
+
+Previous manuscript commit: `5f5dc01b6376d7cf21e4c1ac180bb7b0dc34a626`
+
+## 中文题面
+
+设固定图核 $W$ 满足假设中给出的三条哈密顿图核条件。在 $W$ 随机图过程中，记哈密顿圈首次出现的时间为 $\tau_{\mathrm{Ham}}(W)$，记最小度首次至少为二的时间为 $\tau_2(W)$。是否有
+$$\lim_{n\to\infty}\Pr\!\bigl(\tau_{\mathrm{Ham}}(W)=\tau_2(W)\bigr)=1?$$
